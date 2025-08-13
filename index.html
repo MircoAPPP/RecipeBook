@@ -1,0 +1,41 @@
+// Configurazione per la condivisione delle ricette
+export const SHARING_CONFIG = {
+  // URL base dell'app (da aggiornare quando pubblichi l'app)
+  APP_BASE_URL: 'https://recipebook.app',
+  
+  // URL del Play Store (da aggiornare quando pubblichi l'app)
+  PLAY_STORE_URL: 'https://play.google.com/store/apps/details?id=com.tuonome.recipebook',
+  
+  // URL dell'App Store (da aggiornare quando pubblichi l'app)
+  APP_STORE_URL: 'https://apps.apple.com/app/recipebook/id123456789',
+  
+  // Template per i messaggi di condivisione
+  MESSAGES: {
+    RECIPE_SHARE: (title, authorName) => 
+      `🍽️ ${title}\n\n${authorName ? `di ${authorName}` : ''}\n\nScopri questa ricetta su RecipeBook!\n\nScarica l'app:`,
+    
+    APP_SHARE: () =>
+      `📱 RecipeBook - La tua app per ricette di cucina!\n\n🍳 Crea, condividi e scopri ricette fantastiche\n\nScarica ora:`,
+  },
+  
+  // Genera URL per una ricetta specifica
+  getRecipeUrl: (recipeId) => `${SHARING_CONFIG.APP_BASE_URL}/recipe/${recipeId}`,
+  
+  // Genera URL per scaricare l'app
+  getAppDownloadUrl: (platform = 'android') => {
+    switch (platform) {
+      case 'ios':
+        return SHARING_CONFIG.APP_STORE_URL;
+      case 'android':
+      default:
+        return SHARING_CONFIG.PLAY_STORE_URL;
+    }
+  }
+};
+
+// Funzione helper per rilevare la piattaforma
+export const getPlatform = () => {
+  if (Platform.OS === 'ios') return 'ios';
+  if (Platform.OS === 'android') return 'android';
+  return 'web';
+};
